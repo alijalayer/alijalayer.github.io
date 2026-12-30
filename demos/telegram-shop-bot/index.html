@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت و پیش‌نمایش زنده ربات فروش و پشتیبانی تلگرام</title>
+  <meta name="description" content="نمونه کار تعاملی پنل مدیریت محصولات، سفارش‌ها و پیش‌نمایش زنده ربات فروش و پشتیبانی تلگرام.">
+  <style>
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("../../fonts/Vazirmatn-Regular.woff2") format("woff2");
+      font-weight: 400 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("../../fonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+      font-weight: 700 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #F2F5F8;
+      --surface: #FFFFFF;
+      --surface-muted: #E8EDF3;
+      --chat-bg: #DCE6EE;
+      --ink: #101A26;
+      --ink-muted: #465566;
+      --accent: #1B5E8A;
+      --accent-hover: #14496D;
+      --accent-soft: #E6F0F7;
+      --border: #C8D1DC;
+      --control-border: #6E7D8E;
+      --ok: #1E6B45;
+      --ok-soft: #E6F4EC;
+      --danger: #A62B2B;
+      --danger-soft: #FCECEC;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-lift: 0 8px 24px rgba(16, 26, 38, 0.09);
+      --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    a[href], button:not(:disabled), summary, select, label[for],
+    input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled) {
+      cursor: pointer;
+    }
+
+    button:disabled, input:disabled, select:disabled, textarea:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px clamp(16px, 3vw, 32px);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.04rem, 1.8vw, 1.3rem);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+
+    .btn-ok:hover:not(:disabled) {
+      background: #165134;
+      border-color: #165134;
+    }
+
+    .btn-danger-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--danger);
+      min-height: 44px;
+      padding: 6px 10px;
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .mobile-switch {
+      display: none;
+      max-width: 1360px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .switch-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .switch-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .switch-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .workspace {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: clamp(16px, 2.5vw, 24px) clamp(16px, 3vw, 32px) 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(330px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .admin-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .panel[hidden] {
+      display: none;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .panel-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .product-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-info {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .product-name {
+      margin: 0 0 2px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .product-meta {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .product-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stock-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .stock-badge[data-stock="false"] {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .add-box {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .add-box h3 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .error-msg {
+      margin: 10px 0 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .status-msg {
+      margin: 10px 0 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-code {
+      font-weight: 800;
+      font-size: 0.95rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .order-status {
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .order-items {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      border: 1px dashed var(--control-border);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+
+    /* Telegram Simulator */
+    .tg-col {
+      position: sticky;
+      top: 16px;
+      min-width: 0;
+    }
+
+    .tg-window {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+      display: flex;
+      flex-direction: column;
+      height: min(760px, calc(100dvh - 110px));
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .tg-header {
+      padding: 12px 16px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tg-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .tg-sub {
+      margin: 1px 0 0;
+      font-size: 0.78rem;
+      color: #E2EEF6;
+    }
+
+    .tg-restart-btn {
+      min-height: 40px;
+      padding: 6px 10px;
+      border: 1px solid #9EC3DC;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      direction: ltr;
+    }
+
+    .tg-restart-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .tg-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      background: var(--chat-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tg-msg-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 92%;
+    }
+
+    .tg-msg-wrap.user {
+      align-self: flex-end;
+    }
+
+    .tg-msg-wrap.bot {
+      align-self: flex-start;
+      width: 92%;
+    }
+
+    .tg-bubble {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .tg-msg-wrap.user .tg-bubble {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .inline-kb {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .inline-kb-btn {
+      min-height: 42px;
+      padding: 7px 10px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .inline-kb-btn.full {
+      grid-column: 1 / -1;
+    }
+
+    .inline-kb-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .tg-input-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .tg-input-bar input[type="text"] {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .site-footer {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 32px) 24px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .tg-col {
+        position: static;
+      }
+      .tg-window {
+        height: 580px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .mobile-switch {
+        display: block;
+      }
+      .workspace[data-mobile-view="admin"] .tg-col {
+        display: none;
+      }
+      .workspace[data-mobile-view="bot"] .admin-col {
+        display: none;
+      }
+      .form-grid,
+      .inline-kb {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: 16px;
+      }
+      .tg-window {
+        height: calc(100dvh - 190px);
+        min-height: 460px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M22 3L2 11l7 2.5L19 6l-7.5 10L15 21l7-18z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>پنل مدیریت ربات فروش و پشتیبانی تلگرام</h1>
+          <p class="brand-sub">مدیریت لحظه‌ای محصولات، پیام خوش‌آمدگویی، پیام همگانی و سفارش‌های ثبت‌شده از داخل ربات.</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="live-pill" id="headerSummary">4 محصول فعال · 0 سفارش</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-switch" aria-label="تغییر نمای موبایل">
+    <div class="switch-group" role="tablist">
+      <button type="button" class="switch-btn" role="tab" id="mobAdminBtn" aria-selected="true" aria-controls="adminPanelCol">پنل مدیریت</button>
+      <button type="button" class="switch-btn" role="tab" id="mobBotBtn" aria-selected="false" aria-controls="tgPreviewCol">پیش‌نمایش زنده ربات</button>
+    </div>
+  </nav>
+
+  <main class="workspace" id="workspace" data-mobile-view="admin">
+    <section class="admin-col" id="adminPanelCol" aria-label="پنل مدیریت فروشگاه">
+      <div class="admin-tabs" role="tablist" aria-label="بخش‌های پنل مدیریت">
+        <button type="button" class="tab-btn" role="tab" id="tabProducts" aria-selected="true" aria-controls="panelProducts">محصولات و فروشگاه</button>
+        <button type="button" class="tab-btn" role="tab" id="tabSettings" aria-selected="false" aria-controls="panelSettings">تنظیمات و پشتیبانی</button>
+        <button type="button" class="tab-btn" role="tab" id="tabOrders" aria-selected="false" aria-controls="panelOrders">سفارش‌های ثبت‌شده (<span id="ordersCountBadge">0</span>)</button>
+      </div>
+
+      <section class="panel" id="panelProducts" role="tabpanel" aria-labelledby="tabProducts">
+        <div class="panel-head">
+          <h2>کاتالوگ محصولات ربات</h2>
+          <span class="panel-note">تغییر قیمت یا موجودی، بلافاصله در دکمه‌های تلگرام اعمال می‌شود.</span>
+        </div>
+
+        <div id="productList" class="product-list" aria-live="polite"></div>
+
+        <form id="addProductForm" class="add-box form-grid" novalidate>
+          <h3 class="field-full">افزودن محصول یا خدمت جدید</h3>
+          <div class="field">
+            <label for="prodName">نام محصول</label>
+            <input type="text" id="prodName" placeholder="مثال: طراحی صفحه فرود فروش">
+          </div>
+          <div class="field">
+            <label for="prodPrice">قیمت (تومان)</label>
+            <input type="number" id="prodPrice" min="1000" step="1000" placeholder="1500000">
+          </div>
+          <div class="field field-full">
+            <label for="prodDesc">توضیح کوتاه داخل ربات</label>
+            <input type="text" id="prodDesc" placeholder="تحویل همراه با نسخه موبایل و اتصال فرم سفارش">
+          </div>
+          <p class="error-msg field-full" id="prodError" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">افزودن به ربات</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="panelSettings" role="tabpanel" aria-labelledby="tabSettings" hidden>
+        <div class="panel-head">
+          <h2>تنظیمات ربات، پشتیبانی و پیام همگانی</h2>
+          <span class="panel-note">اتصال مستقیم به پیش‌نمایش سمت چپ</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="storeName">نام فروشگاه در هدر ربات</label>
+            <input type="text" id="storeName" value="فروشگاه نمونه تلگرام">
+          </div>
+          <div class="field">
+            <label for="paymentMode">روش پرداخت هنگام ثبت سفارش</label>
+            <select id="paymentMode">
+              <option value="کارت به کارت + ارسال رسید">کارت به کارت + ارسال رسید</option>
+              <option value="درگاه پرداخت آنلاین">درگاه پرداخت آنلاین</option>
+              <option value="پرداخت در محل">پرداخت در محل</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="startMsg">پیام شروع ربات (/start)</label>
+            <textarea id="startMsg">به ربات فروش و پشتیبانی خوش آمدید. از منوی دکمه‌ای زیر می‌توانید محصولات را ببینید، سبد خرید بسازید یا سفارش خود را پیگیری کنید.</textarea>
+          </div>
+          <div class="field field-full">
+            <label for="supportMsg">پاسخ پیش‌فرض پشتیبانی آنلاین</label>
+            <textarea id="supportMsg">پاسخ‌گویی سفارش‌ها همه روزه انجام می‌شود. برای پیگیری سریع‌تر، کد سفارش خود (مثل ORD-1041) یا سوال درباره ارسال و پرداخت را ارسال کنید.</textarea>
+          </div>
+        </div>
+
+        <form id="broadcastForm" class="add-box" style="margin-top: 18px;" novalidate>
+          <h3>ارسال پیام همگانی آزمایشی به ربات</h3>
+          <div class="field">
+            <label for="broadcastInput">متن اطلاعیه یا تخفیف</label>
+            <input type="text" id="broadcastInput" placeholder="مثال: ارسال رایگان برای سفارش‌های امروز فعال شد.">
+          </div>
+          <p class="error-msg" id="broadcastError" role="alert" hidden></p>
+          <p class="status-msg" id="broadcastOk" role="status" aria-live="polite" hidden></p>
+          <div class="form-actions" style="display:flex; justify-content:flex-end; margin-top:10px;">
+            <button type="submit" class="btn btn-primary">ارسال در پیش‌نمایش ربات</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="panelOrders" role="tabpanel" aria-labelledby="tabOrders" hidden>
+        <div class="panel-head">
+          <h2>سفارش‌های ثبت‌شده</h2>
+          <span class="panel-note">با تغییر وضعیت، اعلان مستقیم به ربات ارسال می‌شود.</span>
+        </div>
+        <div id="ordersList" class="product-list" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <aside class="tg-col" id="tgPreviewCol" aria-label="شبیه‌ساز زنده ربات تلگرام">
+      <div class="tg-window">
+        <div class="tg-header">
+          <div>
+            <p class="tg-title" id="tgHeaderTitle">فروشگاه نمونه تلگرام</p>
+            <p class="tg-sub">ربات فروش و پشتیبانی (پیش‌نمایش تعاملی)</p>
+          </div>
+          <button type="button" class="tg-restart-btn" id="tgRestartBtn">/start</button>
+        </div>
+
+        <div class="tg-stream" id="tgStream" role="log" aria-live="polite"></div>
+
+        <form id="tgChatForm" class="tg-input-bar">
+          <label for="tgInput" class="sr-only">ارسال پیام یا کد سفارش به ربات</label>
+          <input type="text" id="tgInput" placeholder="پیام یا کد پیگیری (ORD-1041)..." autocomplete="off">
+          <button type="submit" class="btn btn-primary">ارسال</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    پیش‌نمایش وب‌محور بدون اتصال به سرور خارجی. سورس آماده استقرار روی API رسمی تلگرام (Cloudflare Worker با توکن BotFather) نیز همراه همین نمونه ارائه می‌شود.
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        storeName: "فروشگاه نمونه تلگرام",
+        paymentMode: "کارت به کارت + ارسال رسید",
+        startMsg: "به ربات فروش و پشتیبانی خوش آمدید. از منوی دکمه‌ای زیر می‌توانید محصولات را ببینید، سبد خرید بسازید یا سفارش خود را پیگیری کنید.",
+        supportMsg: "پاسخ‌گویی سفارش‌ها همه روزه انجام می‌شود. برای پیگیری سریع‌تر، کد سفارش خود (مثل ORD-1041) یا سوال درباره ارسال و پرداخت را ارسال کنید.",
+        products: [
+          { id: "p1", name: "پکیج مدیریت صفحه فروش", price: 1850000, stock: true, desc: "تقویم محتوا، پاسخ‌گویی به پیام‌ها و گزارش هفتگی." },
+          { id: "p2", name: "راه‌اندازی چت‌بات پشتیبانی", price: 3200000, stock: true, desc: "اتصال پایگاه دانش و پاسخ‌گویی خودکار شبانه‌روزی." },
+          { id: "p3", name: "طراحی کاتالوگ تعاملی وب", price: 4500000, stock: true, desc: "نمایش محصولات با جست‌وجوی سریع و نسخه موبایل." },
+          { id: "p4", name: "اتوماسیون صدور فاکتور", price: 2400000, stock: false, desc: "ثبت خودکار سفارش و ارسال پیام وضعیت به مشتری." }
+        ],
+        cart: [],
+        orders: [],
+        orderSeq: 1041
+      };
+
+      const els = {
+        workspace: document.getElementById("workspace"),
+        mobAdminBtn: document.getElementById("mobAdminBtn"),
+        mobBotBtn: document.getElementById("mobBotBtn"),
+        headerSummary: document.getElementById("headerSummary"),
+        ordersCountBadge: document.getElementById("ordersCountBadge"),
+        tabProducts: document.getElementById("tabProducts"),
+        tabSettings: document.getElementById("tabSettings"),
+        tabOrders: document.getElementById("tabOrders"),
+        panelProducts: document.getElementById("panelProducts"),
+        panelSettings: document.getElementById("panelSettings"),
+        panelOrders: document.getElementById("panelOrders"),
+        productList: document.getElementById("productList"),
+        addProductForm: document.getElementById("addProductForm"),
+        prodName: document.getElementById("prodName"),
+        prodPrice: document.getElementById("prodPrice"),
+        prodDesc: document.getElementById("prodDesc"),
+        prodError: document.getElementById("prodError"),
+        storeName: document.getElementById("storeName"),
+        paymentMode: document.getElementById("paymentMode"),
+        startMsg: document.getElementById("startMsg"),
+        supportMsg: document.getElementById("supportMsg"),
+        broadcastForm: document.getElementById("broadcastForm"),
+        broadcastInput: document.getElementById("broadcastInput"),
+        broadcastError: document.getElementById("broadcastError"),
+        broadcastOk: document.getElementById("broadcastOk"),
+        ordersList: document.getElementById("ordersList"),
+        tgHeaderTitle: document.getElementById("tgHeaderTitle"),
+        tgRestartBtn: document.getElementById("tgRestartBtn"),
+        tgStream: document.getElementById("tgStream"),
+        tgChatForm: document.getElementById("tgChatForm"),
+        tgInput: document.getElementById("tgInput")
+      };
+
+      function fmtToman(n) {
+        return Number(n).toLocaleString("en-US") + " تومان";
+      }
+
+      function updateSummary() {
+        const activeCount = state.products.filter((p) => p.stock).length;
+        els.headerSummary.textContent = activeCount + " محصول موجود · " + state.orders.length + " سفارش";
+        els.ordersCountBadge.textContent = String(state.orders.length);
+        els.tgHeaderTitle.textContent = state.storeName.trim() || "ربات فروشگاه";
+      }
+
+      function mainButtons() {
+        return [
+          { label: "مشاهده محصولات", action: "products" },
+          { label: "سبد خرید (" + state.cart.length + ")", action: "cart" },
+          { label: "پیگیری سفارش", action: "track" },
+          { label: "پشتیبانی آنلاین", action: "support" }
+        ];
+      }
+
+      function pushTg(sender, text, buttons) {
+        const wrap = document.createElement("div");
+        wrap.className = "tg-msg-wrap " + sender;
+
+        const bubble = document.createElement("div");
+        bubble.className = "tg-bubble";
+        bubble.textContent = text;
+        wrap.appendChild(bubble);
+
+        if (buttons && buttons.length > 0) {
+          const kb = document.createElement("div");
+          kb.className = "inline-kb";
+          buttons.forEach((b) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "inline-kb-btn" + (b.full ? " full" : "");
+            btn.textContent = b.label;
+            btn.addEventListener("click", () => handleBotAction(b.action, b.payload));
+            kb.appendChild(btn);
+          });
+          wrap.appendChild(kb);
+        }
+
+        els.tgStream.appendChild(wrap);
+        els.tgStream.scrollTop = els.tgStream.scrollHeight;
+      }
+
+      function renderStartMenu() {
+        pushTg("bot", state.startMsg.trim() || "به ربات فروشگاه خوش آمدید.", mainButtons());
+      }
+
+      function handleBotAction(action, payload) {
+        if (action === "home") {
+          renderStartMenu();
+          return;
+        }
+        if (action === "products") {
+          pushTg("user", "مشاهده محصولات");
+          if (state.products.length === 0) {
+            pushTg("bot", "در حال حاضر محصولی در کاتالوگ ثبت نشده است.", [
+              { label: "بازگشت به منوی اصلی", action: "home", full: true }
+            ]);
+            return;
+          }
+          const btns = state.products.map((p) => ({
+            label: p.stock ? p.name + " · " + fmtToman(p.price) : p.name + " (ناموجود)",
+            action: "view_prod",
+            payload: p.id,
+            full: true
+          }));
+          btns.push({ label: "بازگشت به منوی اصلی", action: "home", full: true });
+          pushTg("bot", "برای دیدن جزئیات و افزودن به سبد خرید، روی محصول بزنید:", btns);
+          return;
+        }
+        if (action === "view_prod") {
+          const p = state.products.find((x) => x.id === payload);
+          if (!p) return;
+          const btns = [];
+          if (p.stock) btns.push({ label: "افزودن به سبد خرید", action: "add_cart", payload: p.id, full: true });
+          btns.push({ label: "فهرست محصولات", action: "products" });
+          btns.push({ label: "منوی اصلی", action: "home" });
+          pushTg("bot", p.name + "\n\n" + p.desc + "\nقیمت: " + fmtToman(p.price) + "\nوضعیت: " + (p.stock ? "موجود" : "ناموجود"), btns);
+          return;
+        }
+        if (action === "add_cart") {
+          const p = state.products.find((x) => x.id === payload);
+          if (!p || !p.stock) return;
+          state.cart.push(p.id);
+          pushTg("bot", "«" + p.name + "» به سبد خرید اضافه شد.", [
+            { label: "مشاهده سبد خرید (" + state.cart.length + ")", action: "cart" },
+            { label: "ادامه خرید", action: "products" }
+          ]);
+          return;
+        }
+        if (action === "cart") {
+          pushTg("user", "سبد خرید");
+          if (state.cart.length === 0) {
+            pushTg("bot", "سبد خرید شما فعلاً خالی است.", [
+              { label: "مشاهده محصولات", action: "products", full: true },
+              { label: "منوی اصلی", action: "home", full: true }
+            ]);
+            return;
+          }
+          let total = 0;
+          const lines = state.cart.map((id, idx) => {
+            const p = state.products.find((x) => x.id === id);
+            if (!p) return null;
+            total += p.price;
+            return (idx + 1) + ". " + p.name + " (" + fmtToman(p.price) + ")";
+          }).filter(Boolean);
+          pushTg("bot", "اقلام سبد خرید:\n" + lines.join("\n") + "\n\nجمع کل: " + fmtToman(total) + "\nروش پرداخت: " + state.paymentMode, [
+            { label: "ثبت نهایی سفارش", action: "checkout", full: true },
+            { label: "پاک کردن سبد", action: "clear_cart" },
+            { label: "افزودن محصول دیگر", action: "products" }
+          ]);
+          return;
+        }
+        if (action === "clear_cart") {
+          state.cart = [];
+          pushTg("bot", "سبد خرید پاک شد.", mainButtons());
+          return;
+        }
+        if (action === "checkout") {
+          const chosen = state.cart.map((id) => state.products.find((x) => x.id === id)).filter(Boolean);
+          if (chosen.length === 0) {
+            pushTg("bot", "سبد خرید خالی است.", mainButtons());
+            return;
+          }
+          const total = chosen.reduce((sum, p) => sum + p.price, 0);
+          const code = "ORD-" + state.orderSeq++;
+          state.orders.unshift({
+            code,
+            items: chosen.map((p) => p.name),
+            total,
+            payment: state.paymentMode,
+            status: "در انتظار تأیید"
+          });
+          state.cart = [];
+          renderOrders();
+          updateSummary();
+          pushTg(
+            "bot",
+            "سفارش شما ثبت شد و در تب «سفارش‌های ثبت‌شده» پنل مدیریت نمایش داده می‌شود.\n\nکد پیگیری: " + code + "\nمبلغ: " + fmtToman(total) + "\nروش پرداخت: " + state.paymentMode + "\nوضعیت: در انتظار تأیید",
+            mainButtons()
+          );
+          return;
+        }
+        if (action === "track") {
+          pushTg("user", "پیگیری سفارش");
+          const hint = state.orders.length > 0 ? state.orders[0].code : "ORD-1041";
+          pushTg("bot", "کد پیگیری سفارش خود را ارسال کنید (نمونه: " + hint + ").", [
+            { label: "بازگشت به منوی اصلی", action: "home", full: true }
+          ]);
+          return;
+        }
+        if (action === "support") {
+          pushTg("user", "پشتیبانی آنلاین");
+          pushTg("bot", state.supportMsg.trim() || "سوال خود را ارسال کنید.", mainButtons());
+        }
+      }
+
+      function renderProducts() {
+        els.productList.innerHTML = "";
+        if (state.products.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "هیچ محصولی ثبت نشده است. از فرم پایین محصول جدید اضافه کنید تا در منوی تلگرام نمایش داده شود.";
+          els.productList.appendChild(empty);
+          updateSummary();
+          return;
+        }
+
+        state.products.forEach((p) => {
+          const row = document.createElement("article");
+          row.className = "product-row";
+
+          const info = document.createElement("div");
+          info.className = "product-info";
+          const title = document.createElement("p");
+          title.className = "product-name";
+          title.textContent = p.name;
+          const meta = document.createElement("p");
+          meta.className = "product-meta";
+          meta.textContent = fmtToman(p.price) + " — " + p.desc;
+          info.append(title, meta);
+
+          const actions = document.createElement("div");
+          actions.className = "product-actions";
+
+          const badge = document.createElement("span");
+          badge.className = "stock-badge";
+          badge.setAttribute("data-stock", String(p.stock));
+          badge.textContent = p.stock ? "موجود" : "ناموجود";
+
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "btn";
+          toggleBtn.textContent = p.stock ? "توقف فروش" : "موجود کردن";
+          toggleBtn.addEventListener("click", () => {
+            p.stock = !p.stock;
+            renderProducts();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-ghost";
+          delBtn.textContent = "حذف";
+          delBtn.setAttribute("aria-label", "حذف محصول " + p.name);
+          delBtn.addEventListener("click", () => {
+            state.products = state.products.filter((x) => x.id !== p.id);
+            state.cart = state.cart.filter((cid) => cid !== p.id);
+            renderProducts();
+          });
+
+          actions.append(badge, toggleBtn, delBtn);
+          row.append(info, actions);
+          els.productList.appendChild(row);
+        });
+
+        updateSummary();
+      }
+
+      function renderOrders() {
+        els.ordersList.innerHTML = "";
+        if (state.orders.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "هنوز سفارشی ثبت نشده است. از ربات پیش‌نمایش یک محصول به سبد خرید اضافه کنید و سفارش را نهایی نمایید تا اینجا ظاهر شود.";
+          els.ordersList.appendChild(empty);
+          return;
+        }
+
+        state.orders.forEach((o) => {
+          const card = document.createElement("article");
+          card.className = "order-card";
+
+          const top = document.createElement("div");
+          top.className = "order-top";
+          const code = document.createElement("span");
+          code.className = "order-code";
+          code.textContent = o.code;
+          const st = document.createElement("span");
+          st.className = "order-status";
+          st.textContent = o.status;
+          top.append(code, st);
+
+          const items = document.createElement("p");
+          items.className = "order-items";
+          items.textContent = o.items.join("، ") + " | جمع کل: " + fmtToman(o.total) + " | " + o.payment;
+
+          const acts = document.createElement("div");
+          acts.className = "order-actions";
+
+          const confirmBtn = document.createElement("button");
+          confirmBtn.type = "button";
+          confirmBtn.className = "btn btn-primary";
+          confirmBtn.textContent = "تأیید سفارش";
+          confirmBtn.disabled = o.status === "تأیید شده" || o.status === "ارسال شد";
+          confirmBtn.addEventListener("click", () => {
+            o.status = "تأیید شده";
+            renderOrders();
+            pushTg("bot", "اعلان وضعیت سفارش " + o.code + ": سفارش شما تأیید شد و در صف آماده‌سازی قرار گرفت.");
+          });
+
+          const shipBtn = document.createElement("button");
+          shipBtn.type = "button";
+          shipBtn.className = "btn btn-ok";
+          shipBtn.textContent = "ارسال شد";
+          shipBtn.disabled = o.status === "ارسال شد";
+          shipBtn.addEventListener("click", () => {
+            o.status = "ارسال شد";
+            renderOrders();
+            pushTg("bot", "اعلان وضعیت سفارش " + o.code + ": سفارش شما ارسال شد.");
+          });
+
+          acts.append(confirmBtn, shipBtn);
+          card.append(top, items, acts);
+          els.ordersList.appendChild(card);
+        });
+      }
+
+      function selectAdminTab(name) {
+        const map = {
+          products: [els.tabProducts, els.panelProducts],
+          settings: [els.tabSettings, els.panelSettings],
+          orders: [els.tabOrders, els.panelOrders]
+        };
+        Object.entries(map).forEach(([k, [tab, panel]]) => {
+          const active = k === name;
+          tab.setAttribute("aria-selected", String(active));
+          panel.hidden = !active;
+        });
+      }
+
+      function setMobileView(view) {
+        els.workspace.setAttribute("data-mobile-view", view);
+        els.mobAdminBtn.setAttribute("aria-selected", String(view === "admin"));
+        els.mobBotBtn.setAttribute("aria-selected", String(view === "bot"));
+      }
+
+      // Wire events
+      els.tabProducts.addEventListener("click", () => selectAdminTab("products"));
+      els.tabSettings.addEventListener("click", () => selectAdminTab("settings"));
+      els.tabOrders.addEventListener("click", () => selectAdminTab("orders"));
+      els.mobAdminBtn.addEventListener("click", () => setMobileView("admin"));
+      els.mobBotBtn.addEventListener("click", () => setMobileView("bot"));
+
+      els.storeName.addEventListener("input", (e) => {
+        state.storeName = e.target.value;
+        updateSummary();
+      });
+      els.paymentMode.addEventListener("change", (e) => {
+        state.paymentMode = e.target.value;
+      });
+      els.startMsg.addEventListener("input", (e) => {
+        state.startMsg = e.target.value;
+      });
+      els.supportMsg.addEventListener("input", (e) => {
+        state.supportMsg = e.target.value;
+      });
+
+      els.addProductForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = els.prodName.value.trim();
+        const price = Number(els.prodPrice.value);
+        const desc = els.prodDesc.value.trim() || "تحویل مطابق توضیحات توافق‌شده با فروشگاه.";
+
+        if (!name || !Number.isFinite(price) || price < 1000) {
+          els.prodError.textContent = "لطفاً نام محصول و قیمت معتبر (حداقل ۱۰۰۰ تومان) وارد کنید.";
+          els.prodError.hidden = false;
+          return;
+        }
+        els.prodError.hidden = true;
+        state.products.unshift({
+          id: "p" + Date.now(),
+          name,
+          price: Math.round(price),
+          stock: true,
+          desc
+        });
+        els.addProductForm.reset();
+        renderProducts();
+      });
+
+      els.broadcastForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg = els.broadcastInput.value.trim();
+        if (!msg) {
+          els.broadcastError.textContent = "متن پیام همگانی را وارد کنید.";
+          els.broadcastError.hidden = false;
+          els.broadcastOk.hidden = true;
+          return;
+        }
+        els.broadcastError.hidden = true;
+        pushTg("bot", "اطلاعیه فروشگاه:\n" + msg, mainButtons());
+        els.broadcastOk.textContent = "پیام همگانی با موفقیت در پیش‌نمایش ربات ارسال شد.";
+        els.broadcastOk.hidden = false;
+        els.broadcastInput.value = "";
+      });
+
+      els.tgRestartBtn.addEventListener("click", () => {
+        els.tgStream.innerHTML = "";
+        renderStartMenu();
+      });
+
+      els.tgChatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = els.tgInput.value.trim();
+        if (!text) return;
+        els.tgInput.value = "";
+        pushTg("user", text);
+
+        if (text === "/start" || text === "/menu") {
+          renderStartMenu();
+          return;
+        }
+        const upper = text.toUpperCase();
+        if (upper.startsWith("ORD-")) {
+          const ord = state.orders.find((x) => x.code === upper);
+          if (!ord) {
+            pushTg("bot", "سفارشی با کد " + upper + " در این نشست پیدا نشد.", mainButtons());
+          } else {
+            pushTg("bot", "وضعیت سفارش " + ord.code + "\nاقلام: " + ord.items.join("، ") + "\nجمع کل: " + fmtToman(ord.total) + "\nوضعیت فعلی: " + ord.status, mainButtons());
+          }
+          return;
+        }
+        pushTg("bot", state.supportMsg.trim() || "پیام شما ثبت شد.", mainButtons());
+      });
+
+      renderProducts();
+      renderOrders();
+      renderStartMenu();
+    })();
+  </script>
+</body>
+</html>

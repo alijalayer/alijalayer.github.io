@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل تنظیمات و دمو زنده چت‌بات پشتیبانی هوشمند</title>
+  <meta name="description" content="نمونه کار تعاملی پنل تنظیمات پایگاه دانش و تست زنده چت‌بات پشتیبانی هوشمند فارسی.">
+  <style>
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("../../fonts/Vazirmatn-Regular.woff2") format("woff2");
+      font-weight: 400 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("../../fonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+      font-weight: 700 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBMPlexMono";
+      src: url("../../fonts/ibmplexmono.woff2") format("woff2");
+      font-weight: 400 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-muted: #EFECE5;
+      --ink: #14211D;
+      --ink-muted: #4A5753;
+      --accent: #0F6A62;
+      --accent-hover: #0B524C;
+      --accent-soft: #E5F2F0;
+      --border: #CFCBC1;
+      --control-border: #767D79;
+      --danger: #A62B2B;
+      --danger-soft: #FCECEC;
+      --warn: #8A5300;
+      --warn-soft: #FDF3DF;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-lift: 0 8px 24px rgba(20, 33, 29, 0.08);
+      --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBMPlexMono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    a[href], button:not(:disabled), summary, select, label[for],
+    input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled) {
+      cursor: pointer;
+    }
+
+    button:disabled, input:disabled, select:disabled, textarea:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px clamp(16px, 3vw, 32px);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .status-chip[data-online="false"] {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      color: var(--ink);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .status-chip[data-online="false"] .status-dot {
+      background: var(--warn);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--ink);
+    }
+
+    .btn:active:not(:disabled) {
+      background: var(--border);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-danger-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--danger);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 6px 10px;
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .mobile-switch {
+      display: none;
+      max-width: 1360px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .switch-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .switch-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .switch-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .workspace {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: clamp(16px, 2.5vw, 24px) clamp(16px, 3vw, 32px) 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .settings-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .session-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .panel-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 140ms ease;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input[type="text"]:hover,
+    select:hover,
+    textarea:hover {
+      border-color: var(--ink);
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .toggle-desc {
+      min-width: 0;
+    }
+
+    .toggle-desc strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .toggle-desc span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .switch-input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .kb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .kb-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--bg);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kb-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .kb-q {
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .kb-a {
+      margin: 0 0 8px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .kb-keys {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      display: inline-block;
+    }
+
+    .empty-state {
+      border: 1px dashed var(--control-border);
+      border-radius: var(--radius-md);
+      padding: 22px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+
+    .add-kb-form {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .add-kb-form h3 {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .error-msg {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Live Chat Column */
+    .chat-col {
+      position: sticky;
+      top: 16px;
+      min-width: 0;
+    }
+
+    .chat-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+      display: flex;
+      flex-direction: column;
+      height: min(760px, calc(100dvh - 110px));
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 14px 16px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-title-wrap {
+      min-width: 0;
+    }
+
+    .chat-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-meta {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: #DCE3E0;
+    }
+
+    .chat-clear-btn {
+      min-height: 40px;
+      padding: 6px 10px;
+      border: 1px solid #768882;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+    }
+
+    .chat-clear-btn:hover {
+      background: #243630;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      word-wrap: break-word;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .msg-source {
+      display: block;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .msg-handoff {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn);
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .msg-loading {
+      align-self: flex-start;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .quick-prompts {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: 5px 10px;
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+    }
+
+    .chip-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-form input[type="text"] {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 33, 29, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85dvh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lift);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+    }
+
+    .json-pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: #14211D;
+      color: #ECF3F1;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copy-feedback {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .site-footer {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 32px) 24px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .chat-col {
+        position: static;
+      }
+      .chat-shell {
+        height: 580px;
+      }
+      .session-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .mobile-switch {
+        display: block;
+      }
+      .workspace[data-mobile-view="settings"] .chat-col {
+        display: none;
+      }
+      .workspace[data-mobile-view="chat"] .settings-col {
+        display: none;
+      }
+      .form-grid,
+      .add-kb-form {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: 16px;
+      }
+      .chip-btn {
+        min-height: 44px;
+      }
+      .chat-shell {
+        height: calc(100dvh - 190px);
+        min-height: 460px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M4 6h16v10H9l-5 4V6z"></path>
+            <path d="M8 10h8"></path>
+            <path d="M8 13h5"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>پنل تنظیمات چت‌بات پشتیبانی هوشمند</h1>
+          <p class="brand-sub">هر تغییر در تنظیمات یا پایگاه دانش، همان لحظه روی چت‌بات زنده اعمال می‌شود.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-chip" id="statusChip" data-online="true" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">آماده پاسخ‌گویی</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="openExportBtn">خروجی JSON تنظیمات</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-switch" aria-label="تغییر نمای موبایل">
+    <div class="switch-group" role="tablist">
+      <button type="button" class="switch-btn" role="tab" id="tabSettings" aria-selected="true" aria-controls="settingsPanelCol">تنظیمات ربات</button>
+      <button type="button" class="switch-btn" role="tab" id="tabChat" aria-selected="false" aria-controls="chatPreviewCol">تست زنده چت‌بات</button>
+    </div>
+  </nav>
+
+  <main class="workspace" id="workspace" data-mobile-view="settings">
+    <section class="settings-col" id="settingsPanelCol" aria-label="بخش تنظیمات ربات">
+      <div class="session-strip" aria-label="وضعیت لحظه‌ای همین نشست">
+        <div class="metric-cell">
+          <span class="metric-label">قوانین فعال پایگاه دانش</span>
+          <span class="metric-value" id="metricRules">4 مورد</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">پیام‌های تست‌شده در این نشست</span>
+          <span class="metric-value" id="metricTested">0 پیام</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">لحن فعال</span>
+          <span class="metric-value" id="metricTone">محترمانه و صمیمی</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">ارجاع به کارشناس</span>
+          <span class="metric-value" id="metricHandoff">فعال</span>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="generalHeading">
+        <div class="panel-head">
+          <h2 id="generalHeading">تنظیمات عمومی ربات</h2>
+          <span class="panel-note">ذخیره‌سازی آنی در مرورگر</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="botName">نام نمایشی چت‌بات</label>
+            <input type="text" id="botName" value="دستیار پشتیبانی فروشگاه نمونه">
+          </div>
+
+          <div class="field">
+            <label for="botTone">لحن پاسخ‌گویی</label>
+            <select id="botTone">
+              <option value="friendly">محترمانه و صمیمی</option>
+              <option value="formal">رسمی و اداری</option>
+              <option value="concise">فنی و کوتاه</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="welcomeMsg">پیام خوش‌آمدگویی اولیه</label>
+            <textarea id="welcomeMsg">سلام، خوش آمدید. می‌توانید درباره ارسال سفارش، ضمانت و مرجوعی، تعرفه‌ها یا پشتیبانی فنی سوال بپرسید.</textarea>
+          </div>
+
+          <div class="field field-full">
+            <div class="toggle-row">
+              <div class="toggle-desc">
+                <strong>وضعیت ساعت کاری کارشناسان</strong>
+                <span>در حالت خارج از ساعت کاری، پیام‌های خارج از پایگاه دانش برای پیگیری روز بعد ثبت می‌شوند.</span>
+              </div>
+              <label for="workingHoursToggle" class="sr-only">فعال‌سازی ساعت کاری</label>
+              <input type="checkbox" class="switch-input" id="workingHoursToggle" checked>
+            </div>
+          </div>
+
+          <div class="field field-full">
+            <div class="toggle-row">
+              <div class="toggle-desc">
+                <strong>ارجاع هوشمند به پشتیبان انسانی</strong>
+                <span>وقتی سوال مشتری در پایگاه دانش پیدا نشد، پیام ارجاع نمایش داده شود.</span>
+              </div>
+              <label for="handoffToggle" class="sr-only">فعال‌سازی ارجاع به پشتیبان انسانی</label>
+              <input type="checkbox" class="switch-input" id="handoffToggle" checked>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="kbHeading">
+        <div class="panel-head">
+          <h2 id="kbHeading">پایگاه دانش (پرسش و پاسخ‌های قابل ویرایش)</h2>
+          <button type="button" class="btn" id="resetKbBtn">بازنشانی نمونه‌ها</button>
+        </div>
+
+        <div id="kbList" class="kb-list" aria-live="polite"></div>
+
+        <form id="addKbForm" class="add-kb-form" novalidate>
+          <h3>افزودن قانون جدید به پایگاه دانش</h3>
+          <div class="field">
+            <label for="newQuestion">عنوان سوال</label>
+            <input type="text" id="newQuestion" placeholder="مثال: ساعت ارسال پیک در مشهد">
+          </div>
+          <div class="field">
+            <label for="newKeywords">کلیدواژه‌ها (با ویرگول جدا کنید)</label>
+            <input type="text" id="newKeywords" placeholder="پیک، مشهد، حضوری">
+          </div>
+          <div class="field field-full">
+            <label for="newAnswer">متن پاسخ ربات</label>
+            <textarea id="newAnswer" placeholder="پاسخ دقیق و کوتاه برای این موضوع را بنویسید..."></textarea>
+          </div>
+          <p class="error-msg" id="kbError" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">افزودن به ربات</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <aside class="chat-col" id="chatPreviewCol" aria-label="پیش‌نمایش زنده چت‌بات">
+      <div class="chat-shell">
+        <div class="chat-header">
+          <div class="chat-title-wrap">
+            <p class="chat-title" id="chatHeaderTitle">دستیار پشتیبانی فروشگاه نمونه</p>
+            <p class="chat-meta" id="chatHeaderMeta">لحن: محترمانه و صمیمی</p>
+          </div>
+          <button type="button" class="chat-clear-btn" id="resetChatBtn">شروع مجدد</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+
+        <div class="quick-prompts" aria-label="سوال‌های آماده برای تست سریع">
+          <button type="button" class="chip-btn" data-prompt="زمان ارسال سفارش چقدر است؟">زمان ارسال</button>
+          <button type="button" class="chip-btn" data-prompt="شرایط ضمانت و مرجوعی چیست؟">ضمانت و مرجوعی</button>
+          <button type="button" class="chip-btn" data-prompt="تعرفه پلن‌ها چطور محاسبه می‌شود؟">تعرفه‌ها</button>
+          <button type="button" class="chip-btn" data-prompt="می‌خواهم با یک کارشناس قرارداد ببندم">سوال خارج از لیست</button>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <label for="chatInput" class="sr-only">متن پیام تستی</label>
+          <input type="text" id="chatInput" placeholder="سوال تستی خود را بنویسید..." autocomplete="off">
+          <button type="submit" class="btn btn-primary">ارسال</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    نسخه دمو تعاملی بدون ارسال داده به سرور خارجی. در پروژه نهایی مشتری، پایگاه دانش به API مدل زبانی، وب‌سایت، تلگرام یا واتس‌اپ متصل می‌شود.
+  </footer>
+
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="exportTitle">خروجی پیکربندی JSON چت‌بات</h2>
+        <button type="button" class="btn" id="closeExportBtn" aria-label="بستن پنجره">بستن</button>
+      </div>
+      <div class="modal-body">
+        <pre class="json-pre" id="exportJsonPre"></pre>
+      </div>
+      <div class="modal-foot">
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+        <button type="button" class="btn btn-primary" id="copyJsonBtn">کپی پیکربندی</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_KB = [
+        {
+          id: "kb-shipping",
+          question: "زمان ارسال و تحویل سفارش",
+          keywords: ["ارسال", "تحویل", "پست", "زمان", "کی می‌رسد", "پیک"],
+          answer: "سفارش‌های ثبت‌شده در روزهای کاری طی ۱ تا ۳ روز کاری ارسال می‌شوند و کد رهگیری بلافاصله پس از تحویل به شرکت پست ثبت می‌گردد."
+        },
+        {
+          id: "kb-warranty",
+          question: "شرایط ضمانت و مرجوعی کالا",
+          keywords: ["ضمانت", "گارانتی", "مرجوع", "بازگشت", "خراب", "عوض"],
+          answer: "امکان ثبت درخواست بازگشت یا تعویض کالا تا ۷ روز پس از تحویل، در صورت حفظ بسته‌بندی و سلامت فیزیکی فراهم است."
+        },
+        {
+          id: "kb-pricing",
+          question: "تعرفه‌ها و نحوه پرداخت",
+          keywords: ["تعرفه", "قیمت", "هزینه", "پرداخت", "پلن", "فاکتور"],
+          answer: "پرداخت از طریق درگاه بانکی یا صدور فاکتور رسمی انجام می‌شود. برای برآورد دقیق بسته‌های سازمانی می‌توانید جزئیات نیاز خود را ثبت کنید."
+        },
+        {
+          id: "kb-support",
+          question: "پشتیبانی فنی و پیگیری مشکل",
+          keywords: ["پشتیبانی", "خطا", "مشکل", "فنی", "وصل نمی‌شود", "ارور"],
+          answer: "برای رفع سریع خطاهای فنی، لطفاً متن پیام خطا یا شماره سفارش خود را ارسال کنید تا بررسی در همان صف پشتیبانی انجام شود."
+        }
+      ];
+
+      const TONE_LABELS = {
+        friendly: "محترمانه و صمیمی",
+        formal: "رسمی و اداری",
+        concise: "فنی و کوتاه"
+      };
+
+      const state = {
+        botName: "دستیار پشتیبانی فروشگاه نمونه",
+        tone: "friendly",
+        welcomeMsg: "سلام، خوش آمدید. می‌توانید درباره ارسال سفارش، ضمانت و مرجوعی، تعرفه‌ها یا پشتیبانی فنی سوال بپرسید.",
+        workingHours: true,
+        handoffEnabled: true,
+        testedCount: 0,
+        kb: DEFAULT_KB.map((item) => ({ ...item, keywords: [...item.keywords] }))
+      };
+
+      const els = {
+        workspace: document.getElementById("workspace"),
+        tabSettings: document.getElementById("tabSettings"),
+        tabChat: document.getElementById("tabChat"),
+        statusChip: document.getElementById("statusChip"),
+        statusText: document.getElementById("statusText"),
+        metricRules: document.getElementById("metricRules"),
+        metricTested: document.getElementById("metricTested"),
+        metricTone: document.getElementById("metricTone"),
+        metricHandoff: document.getElementById("metricHandoff"),
+        botName: document.getElementById("botName"),
+        botTone: document.getElementById("botTone"),
+        welcomeMsg: document.getElementById("welcomeMsg"),
+        workingHoursToggle: document.getElementById("workingHoursToggle"),
+        handoffToggle: document.getElementById("handoffToggle"),
+        kbList: document.getElementById("kbList"),
+        addKbForm: document.getElementById("addKbForm"),
+        newQuestion: document.getElementById("newQuestion"),
+        newKeywords: document.getElementById("newKeywords"),
+        newAnswer: document.getElementById("newAnswer"),
+        kbError: document.getElementById("kbError"),
+        resetKbBtn: document.getElementById("resetKbBtn"),
+        chatHeaderTitle: document.getElementById("chatHeaderTitle"),
+        chatHeaderMeta: document.getElementById("chatHeaderMeta"),
+        chatMessages: document.getElementById("chatMessages"),
+        chatForm: document.getElementById("chatForm"),
+        chatInput: document.getElementById("chatInput"),
+        resetChatBtn: document.getElementById("resetChatBtn"),
+        openExportBtn: document.getElementById("openExportBtn"),
+        exportModal: document.getElementById("exportModal"),
+        closeExportBtn: document.getElementById("closeExportBtn"),
+        exportJsonPre: document.getElementById("exportJsonPre"),
+        copyJsonBtn: document.getElementById("copyJsonBtn"),
+        copyFeedback: document.getElementById("copyFeedback")
+      };
+
+      function normalizeFa(text) {
+        return text
+          .toLowerCase()
+          .replace(/ي/g, "ی")
+          .replace(/ك/g, "ک")
+          .replace(/\u200c/g, " ")
+          .replace(/[؟?!.,،؛:()]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function applyTone(baseText) {
+        if (state.tone === "formal") {
+          return "با احترام، " + baseText + " در صورت نیاز به اطلاعات تکمیلی در خدمت شما هستیم.";
+        }
+        if (state.tone === "concise") {
+          return baseText;
+        }
+        return baseText + " اگر سوال دیگری بود، همینجا بپرسید.";
+      }
+
+      function updateHeaderAndMetrics() {
+        const cleanName = state.botName.trim() || "دستیار پشتیبانی";
+        els.chatHeaderTitle.textContent = cleanName;
+        els.chatHeaderMeta.textContent = "لحن: " + TONE_LABELS[state.tone];
+        els.statusChip.setAttribute("data-online", String(state.workingHours));
+        els.statusText.textContent = state.workingHours ? "آماده پاسخ‌گویی" : "خارج از ساعت کاری";
+        els.metricRules.textContent = state.kb.length + " مورد";
+        els.metricTested.textContent = state.testedCount + " پیام";
+        els.metricTone.textContent = TONE_LABELS[state.tone];
+        els.metricHandoff.textContent = state.handoffEnabled ? "فعال" : "غیرفعال";
+      }
+
+      function renderKb() {
+        els.kbList.innerHTML = "";
+        if (state.kb.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "هیچ قانونی در پایگاه دانش ثبت نیست. از فرم پایین یک پرسش و پاسخ اضافه کنید تا ربات پاسخ‌گو شود.";
+          els.kbList.appendChild(empty);
+          updateHeaderAndMetrics();
+          return;
+        }
+
+        state.kb.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "kb-item";
+
+          const body = document.createElement("div");
+          body.className = "kb-body";
+
+          const q = document.createElement("p");
+          q.className = "kb-q";
+          q.textContent = item.question;
+
+          const a = document.createElement("p");
+          a.className = "kb-a";
+          a.textContent = item.answer;
+
+          const keys = document.createElement("span");
+          keys.className = "kb-keys";
+          keys.textContent = "کلیدواژه‌ها: " + item.keywords.join("، ");
+
+          body.append(q, a, keys);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-ghost";
+          delBtn.textContent = "حذف";
+          delBtn.setAttribute("aria-label", "حذف قانون " + item.question);
+          delBtn.addEventListener("click", () => {
+            state.kb = state.kb.filter((x) => x.id !== item.id);
+            renderKb();
+          });
+
+          card.append(body, delBtn);
+          els.kbList.appendChild(card);
+        });
+
+        updateHeaderAndMetrics();
+      }
+
+      function appendMessage(role, text, meta) {
+        const bubble = document.createElement("div");
+        bubble.className = "msg " + (role === "user" ? "msg-user" : "msg-bot");
+        bubble.textContent = text;
+
+        if (meta && meta.source) {
+          const src = document.createElement("span");
+          src.className = "msg-source";
+          src.textContent = "منبع پاسخ: " + meta.source;
+          bubble.appendChild(src);
+        }
+
+        if (meta && meta.handoff) {
+          const box = document.createElement("div");
+          box.className = "msg-handoff";
+          box.textContent = state.workingHours
+            ? "ارجاع به صف کارشناس انسانی ثبت شد (پاسخ‌گویی در ساعت کاری)."
+            : "خارج از ساعت کاری است؛ پیام در صف پیگیری روز کاری بعدی ذخیره شد.";
+          bubble.appendChild(box);
+        }
+
+        els.chatMessages.appendChild(bubble);
+        els.chatMessages.scrollTop = els.chatMessages.scrollHeight;
+      }
+
+      function resetChat() {
+        els.chatMessages.innerHTML = "";
+        appendMessage("bot", state.welcomeMsg.trim() || "سلام، سوال خود را بنویسید.");
+      }
+
+      function findBestMatch(query) {
+        const normQ = normalizeFa(query);
+        const tokens = normQ.split(" ").filter((t) => t.length > 1);
+        let best = null;
+        let bestScore = 0;
+
+        for (const item of state.kb) {
+          let score = 0;
+          for (const kw of item.keywords) {
+            const normKw = normalizeFa(kw);
+            if (!normKw) continue;
+            if (normQ.includes(normKw)) score += 3;
+          }
+          const normTitle = normalizeFa(item.question);
+          for (const tok of tokens) {
+            if (normTitle.includes(tok)) score += 1;
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            best = item;
+          }
+        }
+        return bestScore >= 2 ? best : null;
+      }
+
+      function submitChatPrompt(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+
+        appendMessage("user", text);
+        state.testedCount += 1;
+        updateHeaderAndMetrics();
+
+        const loader = document.createElement("div");
+        loader.className = "msg-loading";
+        loader.textContent = "در حال بررسی پایگاه دانش...";
+        els.chatMessages.appendChild(loader);
+        els.chatMessages.scrollTop = els.chatMessages.scrollHeight;
+
+        window.setTimeout(() => {
+          loader.remove();
+          const match = findBestMatch(text);
+          if (match) {
+            appendMessage("bot", applyTone(match.answer), { source: match.question });
+          } else if (state.handoffEnabled) {
+            const prefix = state.tone === "formal"
+              ? "پاسخ قطعی برای این پرسش در پایگاه دانش ثبت نشده است."
+              : "این سوال دقیقاً در پایگاه دانش نبود، اما پیامت را از دست نمی‌دهیم.";
+            appendMessage("bot", prefix, { handoff: true });
+          } else {
+            appendMessage("bot", "اطلاعاتی درباره این موضوع در پایگاه دانش فعال ثبت نشده است. لطفاً کلیدواژه مرتبط‌تری امتحان کنید.");
+          }
+        }, 180);
+      }
+
+      function setMobileView(view) {
+        els.workspace.setAttribute("data-mobile-view", view);
+        els.tabSettings.setAttribute("aria-selected", String(view === "settings"));
+        els.tabChat.setAttribute("aria-selected", String(view === "chat"));
+      }
+
+      function openExportModal() {
+        const config = {
+          botName: state.botName.trim(),
+          tone: state.tone,
+          workingHoursOnline: state.workingHours,
+          humanHandoffEnabled: state.handoffEnabled,
+          welcomeMessage: state.welcomeMsg.trim(),
+          knowledgeBase: state.kb.map(({ question, keywords, answer }) => ({ question, keywords, answer }))
+        };
+        els.exportJsonPre.textContent = JSON.stringify(config, null, 2);
+        els.copyFeedback.textContent = "";
+        els.exportModal.hidden = false;
+        els.closeExportBtn.focus();
+      }
+
+      function closeExportModal() {
+        els.exportModal.hidden = true;
+        els.openExportBtn.focus();
+      }
+
+      // Wire controls
+      els.botName.addEventListener("input", (e) => {
+        state.botName = e.target.value;
+        updateHeaderAndMetrics();
+      });
+      els.botTone.addEventListener("change", (e) => {
+        state.tone = e.target.value;
+        updateHeaderAndMetrics();
+      });
+      els.welcomeMsg.addEventListener("input", (e) => {
+        state.welcomeMsg = e.target.value;
+      });
+      els.workingHoursToggle.addEventListener("change", (e) => {
+        state.workingHours = e.target.checked;
+        updateHeaderAndMetrics();
+      });
+      els.handoffToggle.addEventListener("change", (e) => {
+        state.handoffEnabled = e.target.checked;
+        updateHeaderAndMetrics();
+      });
+
+      els.addKbForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = els.newQuestion.value.trim();
+        const kRaw = els.newKeywords.value.trim();
+        const a = els.newAnswer.value.trim();
+
+        if (!q || !kRaw || !a) {
+          els.kbError.textContent = "لطفاً عنوان سوال، حداقل یک کلیدواژه و متن پاسخ را کامل وارد کنید.";
+          els.kbError.hidden = false;
+          return;
+        }
+        const keywords = kRaw.split(/[،,]/).map((s) => s.trim()).filter(Boolean);
+        if (keywords.length === 0) {
+          els.kbError.textContent = "حداقل یک کلیدواژه معتبر وارد کنید.";
+          els.kbError.hidden = false;
+          return;
+        }
+        els.kbError.hidden = true;
+        state.kb.unshift({
+          id: "kb-" + Date.now(),
+          question: q,
+          keywords,
+          answer: a
+        });
+        els.addKbForm.reset();
+        renderKb();
+      });
+
+      els.resetKbBtn.addEventListener("click", () => {
+        state.kb = DEFAULT_KB.map((item) => ({ ...item, keywords: [...item.keywords] }));
+        els.kbError.hidden = true;
+        renderKb();
+      });
+
+      els.chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = els.chatInput.value;
+        els.chatInput.value = "";
+        submitChatPrompt(val);
+      });
+
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          submitChatPrompt(btn.getAttribute("data-prompt") || "");
+        });
+      });
+
+      els.resetChatBtn.addEventListener("click", resetChat);
+      els.tabSettings.addEventListener("click", () => setMobileView("settings"));
+      els.tabChat.addEventListener("click", () => setMobileView("chat"));
+      els.openExportBtn.addEventListener("click", openExportModal);
+      els.closeExportBtn.addEventListener("click", closeExportModal);
+      els.exportModal.addEventListener("click", (e) => {
+        if (e.target === els.exportModal) closeExportModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !els.exportModal.hidden) closeExportModal();
+      });
+
+      els.copyJsonBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(els.exportJsonPre.textContent);
+          els.copyFeedback.textContent = "پیکربندی در حافظه کپی شد.";
+        } catch {
+          els.copyFeedback.textContent = "امکان کپی خودکار نبود؛ متن بالا را دستی کپی کنید.";
+        }
+      });
+
+      renderKb();
+      resetChat();
+    })();
+  </script>
+</body>
+</html>
